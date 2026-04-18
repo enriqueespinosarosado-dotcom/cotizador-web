@@ -1,0 +1,10 @@
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* También para el generador de PDF */
+.no-print {
+  display: inline-block; /* Se ve en pantalla */
+}

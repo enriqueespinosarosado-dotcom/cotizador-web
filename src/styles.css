@@ -1,1 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
+/* Esto hará que las tablas grandes tengan scroll lateral en el celular */
+.table-responsive {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
