@@ -1,0 +1,170 @@
+:host {
+  --altura: 56px;
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.app-bar {
+  height: var(--altura);
+  background: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.app-bar__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 clamp(12px, 3vw, 24px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-bar__izq {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.app-bar__titulo {
+  margin: 0;
+  font-size: clamp(0.95rem, 2.6vw, 1.15rem);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-texto);
+}
+
+.app-bar__icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-texto);
+  transition: background 0.15s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.app-bar__icon-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.app-bar__icon-btn:active {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Acciones inline (escritorio) */
+.app-bar__acciones-desktop {
+  display: none;
+  gap: 8px;
+}
+.app-bar__acciones-desktop .btn {
+  min-height: 36px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+}
+
+/* Overlay */
+.app-bar__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  z-index: 998;
+}
+.app-bar__overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Drawer (móvil) */
+.app-bar__drawer {
+  position: fixed;
+  top: var(--altura);
+  right: 0;
+  width: min(280px, 80vw);
+  max-height: calc(100vh - var(--altura));
+  background: var(--color-superficie);
+  box-shadow: -4px 4px 20px rgba(0, 0, 0, 0.12);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform: translateX(100%);
+  transition: transform 0.22s ease;
+  z-index: 999;
+  overflow-y: auto;
+}
+.app-bar__drawer.is-open {
+  transform: translateX(0);
+}
+
+/* Items del drawer — sutiles, tipo lista */
+.drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radio-chico);
+  color: var(--color-texto);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.drawer-item app-icon {
+  color: var(--color-texto-suave);
+  transition: color 0.12s ease;
+}
+
+.drawer-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.drawer-item:active {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.drawer-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.drawer-item--primario app-icon { color: var(--color-exito); }
+.drawer-item--peligro app-icon  { color: var(--color-peligro); }
+
+.drawer-item__label {
+  flex: 1;
+}
+
+/* Escritorio: ocultar hamburguesa, mostrar inline */
+@media (min-width: 760px) {
+  .app-bar__acciones-desktop {
+    display: inline-flex;
+  }
+  .app-bar__hamburger,
+  .app-bar__overlay,
+  .app-bar__drawer {
+    display: none;
+  }
+}

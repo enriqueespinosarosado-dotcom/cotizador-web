@@ -1,0 +1,71 @@
+<header class="app-bar" role="banner">
+  <div class="app-bar__inner">
+
+    <div class="app-bar__izq">
+      <button
+        *ngIf="config().back"
+        type="button"
+        class="app-bar__icon-btn"
+        aria-label="Volver"
+        (click)="irAtras()">
+        <app-icon name="arrow-left" [size]="22"></app-icon>
+      </button>
+
+      <h1 class="app-bar__titulo">{{ config().titulo }}</h1>
+    </div>
+
+    <!-- Escritorio: acciones inline -->
+    <div class="app-bar__acciones-desktop" *ngIf="tieneAcciones()">
+      <button
+        *ngFor="let a of config().acciones; trackBy: trackByLabel"
+        type="button"
+        class="btn"
+        [class.btn--primario]="a.variant === 'primario'"
+        [class.btn--exito]="a.variant === 'exito'"
+        [class.btn--info]="a.variant === 'info'"
+        [class.btn--ghost]="a.variant === 'ghost' || !a.variant"
+        [disabled]="a.disabled"
+        (click)="ejecutar(a)">
+        <app-icon *ngIf="a.icon" [name]="a.icon" [size]="16"></app-icon>
+        {{ a.label }}
+      </button>
+    </div>
+
+    <!-- Mobile: hamburguesa -->
+    <button
+      *ngIf="tieneAcciones()"
+      type="button"
+      class="app-bar__icon-btn app-bar__hamburger"
+      [attr.aria-expanded]="menuAbierto()"
+      aria-controls="app-bar-menu"
+      [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú de acciones'"
+      (click)="toggleMenu()">
+      <app-icon [name]="menuAbierto() ? 'close' : 'menu'" [size]="22"></app-icon>
+    </button>
+  </div>
+</header>
+
+<!-- Drawer móvil -->
+<div
+  class="app-bar__overlay"
+  [class.is-open]="menuAbierto()"
+  (click)="cerrarMenu()"
+  aria-hidden="true"></div>
+
+<nav
+  id="app-bar-menu"
+  class="app-bar__drawer"
+  [class.is-open]="menuAbierto()"
+  [attr.aria-hidden]="!menuAbierto()">
+  <button
+    *ngFor="let a of config().acciones; trackBy: trackByLabel"
+    type="button"
+    class="drawer-item"
+    [class.drawer-item--primario]="a.variant === 'primario' || a.variant === 'exito'"
+    [class.drawer-item--peligro]="a.variant === 'peligro'"
+    [disabled]="a.disabled"
+    (click)="ejecutar(a)">
+    <app-icon *ngIf="a.icon" [name]="a.icon" [size]="18"></app-icon>
+    <span class="drawer-item__label">{{ a.label }}</span>
+  </button>
+</nav>

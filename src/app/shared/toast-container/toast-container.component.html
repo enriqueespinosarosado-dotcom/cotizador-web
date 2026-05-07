@@ -1,0 +1,16 @@
+<div class="toast-stack" role="status" aria-live="polite">
+  <div
+    *ngFor="let t of toasts(); trackBy: trackById"
+    class="toast"
+    [class.toast--success]="t.tipo === 'success'"
+    [class.toast--error]="t.tipo === 'error'"
+    [class.toast--info]="t.tipo === 'info'">
+    <span class="toast__icono" aria-hidden="true">{{ icono(t) }}</span>
+    <span class="toast__msg">{{ t.mensaje }}</span>
+    <button
+      type="button"
+      class="toast__cerrar"
+      aria-label="Cerrar"
+      (click)="cerrar(t)">×</button>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<section class="editor">
+  <app-panel-control
+    [cotizacion]="cotizacion()"
+    (cotizacionChange)="recalcular()">
+  </app-panel-control>
+</section>
+
+<!-- Vista previa en modal -->
+<app-modal
+  titulo="Vista previa de la cotización"
+  [abierto]="mostrarPreview()"
+  (cerrar)="cerrarPreview()">
+
+  <app-formato-pdf
+    #formatoPagina
+    [cotizacion]="cotizacion()"
+    (cotizacionChange)="recalcular()">
+  </app-formato-pdf>
+
+  <ng-container modalFooter>
+    <button type="button" class="btn btn--ghost" (click)="cerrarPreview()">
+      Cerrar
+    </button>
+    <button type="button" class="btn btn--exito" (click)="generarPdf()">
+      <app-icon name="download" [size]="16"></app-icon>
+      Descargar PDF
+    </button>
+  </ng-container>
+</app-modal>

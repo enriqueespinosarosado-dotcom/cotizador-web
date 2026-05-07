@@ -1,0 +1,47 @@
+<section class="historial">
+  <div class="busqueda">
+    <span class="busqueda__icono" aria-hidden="true">
+      <app-icon name="search" [size]="16"></app-icon>
+    </span>
+    <input
+      type="search"
+      class="busqueda__input"
+      placeholder="Buscar por cliente o folio..."
+      [ngModel]="filtro()"
+      (ngModelChange)="filtro.set($event)">
+  </div>
+
+  <div class="historial__tabla-wrap">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Folio</th>
+          <th>Cliente</th>
+          <th class="tabla__num">Total</th>
+          <th class="tabla__acciones">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of cotizacionesFiltradas(); trackBy: trackById">
+          <td data-label="Folio" class="celda-folio">ES{{ c.folio }}</td>
+          <td data-label="Cliente">{{ c.cliente || '—' }}</td>
+          <td data-label="Total" class="tabla__num celda-total">{{ c.granTotal | currency }}</td>
+          <td data-label="Acciones" class="tabla__acciones">
+            <button type="button" class="btn-fila" (click)="editar(c)" aria-label="Editar">
+              <app-icon name="edit" [size]="16"></app-icon>
+            </button>
+            <button type="button" class="btn-fila btn-fila--peligro" (click)="eliminar(c)" aria-label="Eliminar">
+              <app-icon name="trash" [size]="16"></app-icon>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="cotizacionesFiltradas().length === 0">
+          <td colspan="4" class="historial__vacio">
+            <span class="historial__vacio-icon" aria-hidden="true">📋</span>
+            <span>{{ filtro() ? 'No hay coincidencias para tu búsqueda.' : 'Aún no hay cotizaciones guardadas.' }}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

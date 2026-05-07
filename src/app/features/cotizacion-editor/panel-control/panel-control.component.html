@@ -1,0 +1,167 @@
+<section class="panel no-print">
+
+  <!-- Tarjeta 1: Datos generales + agregar producto -->
+  <article class="tarjeta">
+    <header class="tarjeta__header">
+      <h4 class="tarjeta__titulo">📋 Datos de la cotización</h4>
+    </header>
+
+    <div class="panel__grid panel__grid--datos">
+      <label class="campo">
+        <span class="campo__label">Folio</span>
+        <input type="text" class="input input--folio" placeholder="Folio" [(ngModel)]="cotizacion.folio">
+      </label>
+      <label class="campo">
+        <span class="campo__label">Cliente</span>
+        <input type="text" class="input" placeholder="Cliente" [(ngModel)]="cotizacion.cliente">
+      </label>
+      <label class="campo">
+        <span class="campo__label">Atención a</span>
+        <input type="text" class="input" placeholder="Atención a" [(ngModel)]="cotizacion.atencionA">
+      </label>
+    </div>
+
+    <div class="tarjeta__sub">
+      <h5 class="tarjeta__subtitulo">Agregar producto</h5>
+
+      <div class="panel__grid panel__grid--item">
+        <label class="campo">
+          <span class="campo__label">Descripción del producto</span>
+          <input type="text" class="input" placeholder="Descripción del producto" [(ngModel)]="borrador.producto">
+        </label>
+        <label class="campo">
+          <span class="campo__label">Cant.</span>
+          <input appSoloEnteros class="input" placeholder="Cant." [(ngModel)]="borrador.cantidad">
+        </label>
+        <label class="campo">
+          <span class="campo__label">Precio unitario</span>
+          <input appMoneda class="input" placeholder="Precio unitario" [(ngModel)]="borrador.precioUnitario">
+        </label>
+        <button type="button" class="btn-agregar" (click)="agregarProducto()" aria-label="Agregar producto">
+          <app-icon name="plus" [size]="16"></app-icon>
+          <span class="btn-agregar__label">Agregar</span>
+        </button>
+      </div>
+
+      <!-- Lista de productos agregados -->
+      <div class="items">
+        <div class="items__header">
+          <h6 class="items__titulo">
+            Productos agregados
+            <span class="items__contador">{{ cotizacion.items.length }}</span>
+          </h6>
+          <strong *ngIf="cotizacion.items.length" class="items__subtotal">
+            Subtotal: {{ cotizacion.subtotal | currency }}
+          </strong>
+        </div>
+
+        <ul *ngIf="cotizacion.items.length; else vacio" class="items__lista">
+          <li
+            *ngFor="let item of cotizacion.items; let i = index; trackBy: trackByIndex"
+            class="items__row">
+            <div class="items__info">
+              <span class="items__nombre">{{ item.producto || 'Sin descripción' }}</span>
+              <span class="items__detalle">
+                {{ item.cantidad }} × {{ item.precioUnitario | currency }}
+              </span>
+            </div>
+            <span class="items__total">{{ item.total | currency }}</span>
+            <button
+              type="button"
+              class="items__borrar"
+              aria-label="Eliminar producto"
+              (click)="eliminarItem(i)">
+              <app-icon name="trash" [size]="15"></app-icon>
+            </button>
+          </li>
+        </ul>
+
+        <ng-template #vacio>
+          <p class="items__vacio">
+            Aún no has agregado productos. Captura uno arriba y haz clic en
+            <strong>Agregar</strong>.
+          </p>
+        </ng-template>
+      </div>
+    </div>
+  </article>
+
+  <!-- Tarjeta 2: Condiciones y términos -->
+  <article class="tarjeta">
+    <header class="tarjeta__header">
+      <h4 class="tarjeta__titulo">⚙️ Condiciones y términos</h4>
+    </header>
+
+    <div class="panel__grid panel__grid--datos panel__grid--3-2">
+      <label class="campo">
+        <span class="campo__label">Referencia</span>
+        <input type="text" class="input" placeholder="Referencia" [(ngModel)]="cotizacion.referencia">
+      </label>
+      <label class="campo">
+        <span class="campo__label">Validez</span>
+        <input type="text" class="input" placeholder="Validez" [(ngModel)]="cotizacion.validez">
+      </label>
+      <label class="campo">
+        <span class="campo__label">Entrega</span>
+        <input type="text" class="input" placeholder="Entrega" [(ngModel)]="cotizacion.entrega">
+      </label>
+      <label class="campo">
+        <span class="campo__label">Incoterms</span>
+        <select class="input" [(ngModel)]="cotizacion.incoterms">
+          <option *ngFor="let inc of incoterms" [value]="inc">{{ inc }}</option>
+        </select>
+      </label>
+      <label class="campo">
+        <span class="campo__label">Pago</span>
+        <select class="input" [(ngModel)]="cotizacion.pago">
+          <option *ngFor="let p of formasPago" [value]="p">{{ p }}</option>
+        </select>
+      </label>
+      <label class="campo">
+        <span class="campo__label">Importación</span>
+        <select class="input" [(ngModel)]="cotizacion.importacion">
+          <option *ngFor="let t of tiposImportacion" [value]="t">{{ t }}</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="descuento">
+      <label class="checkbox descuento__check">
+        <input
+          type="checkbox"
+          [(ngModel)]="cotizacion.aplicarDescuento"
+          (change)="notificarCambio()">
+        Aplicar descuento
+      </label>
+
+      <div *ngIf="cotizacion.aplicarDescuento" class="descuento__input">
+        <input
+          appSoloEnteros
+          class="descuento__valor"
+          placeholder="0"
+          [(ngModel)]="cotizacion.porcentajeDescuento"
+          (ngModelChange)="notificarCambio()">
+        <span class="descuento__sufijo">%</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- Tarjeta 3: Notas adicionales -->
+  <article class="tarjeta">
+    <header class="tarjeta__header">
+      <h4 class="tarjeta__titulo">📝 Notas adicionales</h4>
+    </header>
+
+    <textarea
+      class="textarea-notas"
+      rows="4"
+      placeholder="Escribe aquí cualquier observación, condición especial o detalle relevante para esta cotización…"
+      [(ngModel)]="cotizacion.condicionesAdicionales"
+      (ngModelChange)="notificarCambio()"></textarea>
+
+    <p class="textarea-notas__hint">
+      Estas notas aparecerán en el PDF debajo de los términos y condiciones.
+    </p>
+  </article>
+
+</section>

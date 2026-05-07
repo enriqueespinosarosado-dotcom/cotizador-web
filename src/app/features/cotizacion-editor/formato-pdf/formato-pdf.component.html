@@ -1,0 +1,123 @@
+<div class="formato-wrap">
+  <div #formato id="cotizacion-formato" class="formato">
+
+    <header class="formato__cabecera">
+      <div class="formato__empresa">
+        <div class="formato__logo">
+          <img src="assets/escarlogo.png" alt="ESCAR Soluciones">
+        </div>
+        <div class="formato__datos-empresa">
+          <strong>{{ empresa.nombre }}</strong><br>
+          RFC: {{ empresa.rfc }}<br>
+          {{ empresa.direccion }}<br>
+          Tel: {{ empresa.telefono }} | {{ empresa.email }}
+        </div>
+      </div>
+
+      <div class="formato__titulo-zona">
+        <h1 class="formato__titulo">COTIZACIÓN</h1>
+      </div>
+
+      <div class="formato__derecha">
+        <div class="formato__meta">
+          <p><strong>Folio:</strong> <span class="formato__folio">{{ 'ES' + cotizacion.folio }}</span></p>
+          <p><strong>Fecha:</strong> {{ fechaActual | date:'dd/MM/yyyy' }}</p>
+          <p><strong>Validez:</strong> {{ cotizacion.validez }}</p>
+          <p><strong>Entrega:</strong> {{ cotizacion.entrega }}</p>
+        </div>
+        <div class="formato__marcas">
+          <div *ngFor="let marca of marcas" class="formato__marca">
+            <img [src]="'assets/' + marca + '.png'" [alt]="marca">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="formato__cliente">
+      <div>
+        <p><strong>CLIENTE:</strong> {{ cotizacion.cliente }}</p>
+        <p><strong>ATENCIÓN A:</strong> {{ cotizacion.atencionA }}</p>
+        <p><strong>REFERENCIA:</strong> {{ cotizacion.referencia }}</p>
+      </div>
+      <div>
+        <p><strong>PAGO:</strong> {{ cotizacion.pago }}</p>
+        <p><strong>IMPORTACIÓN:</strong> {{ cotizacion.importacion }}</p>
+        <p><strong>INCOTERM:</strong> {{ cotizacion.incoterms }}</p>
+      </div>
+    </section>
+
+    <table class="formato__tabla">
+      <thead>
+        <tr>
+          <th>DESCRIPCIÓN</th>
+          <th class="col-cant">CANT.</th>
+          <th class="col-num">UNITARIO</th>
+          <th class="col-num">TOTAL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of cotizacion.items; let i = index">
+          <td>
+            <input type="text" class="formato-input" placeholder="Descripción" [(ngModel)]="item.producto" (input)="cotizacionChange.emit()">
+          </td>
+          <td class="col-cant">
+            <input appSoloEnteros class="formato-input formato-input--center" placeholder="Cant." [(ngModel)]="item.cantidad" (ngModelChange)="recalcularItem(i)">
+          </td>
+          <td class="col-num">
+            <input appMoneda class="formato-input formato-input--right" placeholder="Unitario" [(ngModel)]="item.precioUnitario" (ngModelChange)="recalcularItem(i)">
+          </td>
+          <td class="col-num formato__total-celda">
+            <span>{{ item.total | currency }}</span>
+            <button
+              type="button"
+              class="btn-borrar-item no-print"
+              data-html2canvas-ignore="true"
+              (click)="eliminarItem(i)"
+              aria-label="Eliminar producto">✕</button>
+          </td>
+        </tr>
+        <tr *ngIf="cotizacion.items.length === 0">
+          <td colspan="4" class="formato__vacio">Agrega productos desde el panel de control.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="formato__totales">
+      <dl>
+        <div><dt>Subtotal:</dt><dd>{{ cotizacion.subtotal | currency }}</dd></div>
+        <div *ngIf="cotizacion.montoDescuento > 0" class="formato__descuento">
+          <dt>Descuento ({{ cotizacion.porcentajeDescuento }}%):</dt>
+          <dd>-{{ cotizacion.montoDescuento | currency }}</dd>
+        </div>
+        <div><dt>IVA (16%):</dt><dd>{{ cotizacion.iva | currency }}</dd></div>
+        <div class="formato__total"><dt>TOTAL:</dt><dd>{{ cotizacion.granTotal | currency }}</dd></div>
+      </dl>
+      <p class="formato__total-letra">{{ totalEnLetra() }}</p>
+    </section>
+
+    <section class="formato__pago">
+      <h4>INFORMACIÓN PARA PAGO</h4>
+      <p><strong>BANCO:</strong> {{ empresa.banco }} | <strong>CUENTA:</strong> {{ empresa.cuenta }} | <strong>CLABE:</strong> {{ empresa.clabe }}</p>
+      <p><strong>BENEFICIARIO:</strong> {{ empresa.nombre }}</p>
+      <p class="formato__pago-email">{{ empresa.email }}</p>
+    </section>
+
+    <section *ngIf="cotizacion.condicionesAdicionales" class="formato__notas">
+      <h4>📝 NOTAS / OBSERVACIONES</h4>
+      <p>{{ cotizacion.condicionesAdicionales }}</p>
+    </section>
+
+    <section class="formato__terminos">
+      <h4>TÉRMINOS Y CONDICIONES</h4>
+      <p>{{ cotizacion.terminosFijos }}</p>
+    </section>
+
+    <section class="formato__incoterms">
+      <h4>GUÍA DE INCOTERMS</h4>
+      <p><strong>EXW:</strong> Comprador recoge en instalaciones de vendedor.</p>
+      <p><strong>FCA:</strong> Vendedor envía por paquetería elegida por comprador. Cliente paga flete.</p>
+      <p><strong>CPT:</strong> Vendedor paga flete de transporte principal.</p>
+      <p><strong>DAP:</strong> Vendedor entrega en lugar a convenir.</p>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: clamp(8px, 2.5vw, 24px);
+  animation: modal-fade 0.18s ease-out;
+}
+
+.modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.modal__dialog {
+  position: relative;
+  background: var(--color-fondo);
+  border-radius: var(--radio);
+  width: 100%;
+  max-width: 1100px;
+  max-height: 95vh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: modal-up 0.22s ease-out;
+  overflow: hidden;
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  flex-shrink: 0;
+}
+
+.modal__titulo {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-texto);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal__close {
+  background: transparent;
+  border: 1px solid var(--color-borde);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-texto-suave);
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.modal__close:hover {
+  background: var(--color-superficie-alt);
+  color: var(--color-texto);
+  border-color: var(--color-texto-suave);
+}
+
+.modal__body {
+  flex: 1;
+  overflow: auto;
+  padding: clamp(12px, 3vw, 24px);
+  background: var(--color-superficie-alt);
+}
+
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes modal-up {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 640px) {
+  .modal__footer .btn {
+    flex: 1;
+  }
+}

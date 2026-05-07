@@ -1,0 +1,160 @@
+.historial {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Buscador con icono */
+.busqueda {
+  position: relative;
+}
+
+.busqueda__icono {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-texto-suave);
+  pointer-events: none;
+}
+
+.busqueda__input {
+  width: 100%;
+  padding-left: 40px;
+}
+
+/* Contenedor de la tabla */
+.historial__tabla-wrap {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+/* Celdas con personalidad */
+.celda-folio {
+  font-weight: 600;
+  color: var(--color-primario);
+  letter-spacing: 0.3px;
+}
+
+.celda-total {
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+/* Botones de fila — sutil, gris en reposo */
+.btn-fila {
+  background: transparent;
+  border: none;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+  margin: 0 2px;
+}
+
+.btn-fila:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--color-texto);
+}
+
+.btn-fila--peligro:hover {
+  background: rgba(220, 53, 69, 0.1);
+  color: var(--color-peligro);
+}
+
+/* Estado vacío más amable */
+.historial__vacio {
+  padding: 48px 16px !important;
+  text-align: center;
+  color: var(--color-texto-suave);
+  font-style: italic;
+  font-size: 0.92rem;
+  background: var(--color-superficie);
+}
+
+.historial__vacio-icon {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 8px;
+  opacity: 0.5;
+  font-style: normal;
+}
+
+/* Vista mobile: tabla → tarjetas */
+@media (max-width: 640px) {
+  .historial__tabla-wrap {
+    background: transparent;
+    border: none;
+    overflow: visible;
+  }
+
+  .tabla,
+  .tabla thead,
+  .tabla tbody,
+  .tabla tr,
+  .tabla th,
+  .tabla td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabla thead {
+    display: none;
+  }
+
+  .tabla tbody tr {
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    margin-bottom: 12px;
+    padding: 12px 14px;
+  }
+
+  .tabla tbody tr:hover {
+    background: var(--color-superficie);
+  }
+
+  .tabla tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border: none;
+    text-align: right;
+  }
+
+  .tabla tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--color-texto-suave);
+    text-align: left;
+    margin-right: 12px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .tabla__acciones {
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .historial__vacio {
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+  }
+
+  .historial__vacio::before {
+    content: none;
+  }
+}

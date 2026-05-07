@@ -1,0 +1,277 @@
+/* Contenedor con scroll horizontal: el formato A4 mantiene su ancho fijo
+   para que html2canvas siempre lo capture igual. */
+.formato-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: #555;
+  padding: 16px 8px;
+  border-radius: var(--radio);
+}
+
+.formato {
+  width: 850px;
+  margin: 0 auto;
+  background: white;
+  color: #333;
+  font-family: 'Helvetica', Arial, sans-serif;
+  padding: 40px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  transform-origin: top left;
+}
+
+/* Cabecera */
+.formato__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.formato__empresa { width: 30%; }
+.formato__titulo-zona { width: 30%; text-align: center; padding-top: 10px; }
+.formato__derecha { width: 40%; text-align: right; }
+
+.formato__logo {
+  width: 180px;
+  height: 100px;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.formato__logo img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.formato__datos-empresa {
+  font-size: 10px;
+  line-height: 1.2;
+}
+.formato__datos-empresa strong { font-size: 11px; }
+
+.formato__titulo {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #000;
+  border-bottom: 2px solid #000;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.formato__meta {
+  font-size: 10px;
+  margin-bottom: 10px;
+}
+.formato__meta p { margin: 1px 0; }
+
+.formato__folio {
+  color: #d9534f;
+  font-size: 13px;
+}
+
+.formato__marcas {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  border-top: 1px solid #eee;
+  padding-top: 38px;
+}
+.formato__marca {
+  height: 25px;
+}
+.formato__marca img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Cliente */
+.formato__cliente {
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px solid #222;
+  padding-top: 10px;
+  margin-bottom: 20px;
+  font-size: 11px;
+  gap: 20px;
+}
+.formato__cliente > div {
+  width: 48%;
+}
+.formato__cliente > div + div {
+  padding-left: 20px;
+  border-left: 1px solid #eee;
+}
+.formato__cliente p {
+  margin: 2px 0;
+}
+
+/* Tabla productos */
+.formato__tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  font-size: 11px;
+}
+.formato__tabla thead tr {
+  background: #222;
+  color: white;
+}
+.formato__tabla th {
+  padding: 8px;
+  text-align: left;
+  border: 1px solid #222;
+}
+.formato__tabla th.col-cant { width: 70px; text-align: center; }
+.formato__tabla th.col-num { width: 110px; text-align: right; }
+
+.formato__tabla td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+}
+.formato__tabla td.col-cant { text-align: center; }
+.formato__tabla td.col-num { text-align: right; }
+
+.formato__total-celda {
+  position: relative;
+}
+
+.formato__vacio {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+}
+
+.formato-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  padding: 2px 4px;
+  box-sizing: border-box;
+}
+.formato-input--center { text-align: center; }
+.formato-input--right { text-align: right; padding-right: 6px; }
+
+.btn-borrar-item {
+  position: absolute;
+  right: -25px;
+  top: 8px;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* Totales */
+.formato__totales {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+.formato__totales dl {
+  width: 220px;
+  margin: 0;
+  font-size: 12px;
+}
+.formato__totales dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+.formato__totales dl > div dt,
+.formato__totales dl > div dd {
+  margin: 0;
+}
+.formato__descuento {
+  color: #d9534f;
+}
+.formato__total {
+  border-top: 2px solid #222;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 5px 0;
+}
+.formato__total-letra {
+  font-size: 10px;
+  font-style: italic;
+  margin-top: 10px;
+  color: #444;
+  text-align: right;
+  width: 100%;
+}
+
+/* Pago */
+.formato__pago {
+  margin-bottom: 20px;
+  padding: 10px;
+  background: #f9f9f9;
+  border-left: 4px solid #222;
+}
+.formato__pago h4 {
+  margin: 0 0 5px 0;
+  font-size: 12px;
+  color: #222;
+}
+.formato__pago p {
+  font-size: 11px;
+  margin: 2px 0;
+}
+.formato__pago-email {
+  font-style: italic;
+  color: #2780fd;
+  margin-top: 5px !important;
+}
+
+/* Notas / Observaciones — bloque destacado */
+.formato__notas {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  background: #fff8e1;
+  border-left: 4px solid #f5a623;
+  border-radius: 2px;
+}
+
+.formato__notas h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #6b4f00;
+  letter-spacing: 0.3px;
+}
+
+.formato__notas p {
+  margin: 0;
+  font-size: 11px;
+  color: #2a2a2a;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+/* Términos */
+.formato__terminos,
+.formato__incoterms {
+  font-size: 9px;
+  color: #666;
+  line-height: 1.3;
+}
+.formato__terminos h4,
+.formato__incoterms h4 {
+  margin: 8px 0 5px;
+  font-size: 10px;
+  color: #222;
+}
+.formato__incoterms p {
+  margin: 1px 0;
+  font-size: 10px;
+}

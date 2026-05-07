@@ -1,8 +1,244 @@
-/* You can add global styles to this file, and also import other style files */
-/* Esto hará que las tablas grandes tengan scroll lateral en el celular */
-.table-responsive {
+/* ============================================================
+   Variables globales
+   ============================================================ */
+:root {
+  --color-fondo: #f3f4f6;
+  --color-superficie: #ffffff;
+  --color-superficie-alt: #f4f4f4;
+  --color-texto: #222;
+  --color-texto-suave: #666;
+  --color-borde: #ddd;
+
+  --color-primario: #007bff;
+  --color-primario-hover: #0066d6;
+  --color-exito: #28a745;
+  --color-exito-hover: #1f8a3a;
+  --color-info: #007bff;
+  --color-advertencia: #ffc107;
+  --color-peligro: #dc3545;
+
+  --radio: 8px;
+  --radio-grande: 15px;
+  --radio-chico: 4px;
+
+  --sombra-suave: 0 4px 6px rgba(0, 0, 0, 0.08);
+
+  --font-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ============================================================
+   Reset / base
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--font-base);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
   display: block;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   Inputs
+   ============================================================ */
+.input,
+input[type='text'],
+input[type='number'],
+input[type='search'],
+input[type='email'],
+select,
+textarea {
   width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  padding: 10px 12px;
+  font: inherit;
+  color: inherit;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.campo__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 500;
+}
+
+/* ============================================================
+   Botones
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: var(--radio-chico);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.05s ease;
+  min-height: 42px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primario {
+  background: var(--color-exito);
+  color: white;
+}
+.btn--primario:hover { background: var(--color-exito-hover); }
+
+.btn--info {
+  background: var(--color-info);
+  color: white;
+}
+.btn--info:hover { background: var(--color-primario-hover); }
+
+.btn--secundario {
+  background: var(--color-info);
+  color: white;
+}
+.btn--secundario:hover { background: var(--color-primario-hover); }
+
+.btn--exito {
+  background: var(--color-exito);
+  color: white;
+}
+.btn--exito:hover { background: var(--color-exito-hover); }
+
+.btn--ghost {
+  background: var(--color-texto-suave);
+  color: white;
+}
+.btn--ghost:hover { background: #555; }
+
+.btn-icono {
+  background: transparent;
+  border: none;
+  padding: 6px 10px;
+  border-radius: var(--radio-chico);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background 0.15s ease;
+}
+
+.btn-icono--editar { background: var(--color-advertencia); }
+.btn-icono--borrar { background: var(--color-peligro); color: white; }
+
+/* ============================================================
+   Tablas (vista escritorio) — sutil, sin contraste violento
+   ============================================================ */
+.tabla {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tabla thead th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-texto-suave);
+  background: var(--color-superficie-alt);
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla tbody td {
+  padding: 14px 16px;
+  font-size: 0.92rem;
+  color: var(--color-texto);
+  border-bottom: 1px solid var(--color-borde);
+  vertical-align: middle;
+}
+
+.tabla tbody tr:last-child td { border-bottom: none; }
+
+.tabla tbody tr {
+  transition: background 0.12s ease;
+}
+
+.tabla tbody tr:hover {
+  background: var(--color-superficie-alt);
+}
+
+.tabla th.tabla__num,
+.tabla td.tabla__num { text-align: right; }
+
+.tabla th.tabla__acciones,
+.tabla td.tabla__acciones { text-align: center; }
+
+/* ============================================================
+   Print
+   ============================================================ */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
 }
