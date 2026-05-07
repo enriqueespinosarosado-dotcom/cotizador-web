@@ -1,0 +1,346 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Tarjeta blanca con borde — patrón de sección */
+.tarjeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: clamp(14px, 3vw, 20px);
+}
+
+.tarjeta__header {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tarjeta__titulo {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-texto);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+/* Sub-sección dentro de una tarjeta (p.ej. Agregar producto) */
+.tarjeta__sub {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--color-borde);
+}
+
+.tarjeta__subtitulo {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-texto-suave);
+}
+
+.panel__grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  .panel__grid--datos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .panel__grid--3-2 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .panel__grid--item {
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: end;
+  }
+}
+
+.input--folio {
+  font-weight: 700;
+  color: #1a4cd1;
+}
+
+/* Botón "Agregar" sutil — outlined, misma altura que los inputs */
+.btn-agregar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--color-primario);
+  border: 1px solid var(--color-primario);
+  border-radius: var(--radio-chico);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-agregar:hover {
+  background: var(--color-primario);
+  color: white;
+}
+
+.btn-agregar:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.18);
+}
+
+.btn-agregar:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 599px) {
+  .btn-agregar {
+    width: 100%;
+  }
+}
+
+/* Lista de productos agregados */
+.items {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--color-borde);
+}
+
+.items__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.items__titulo {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-texto-suave);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.items__contador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  background: var(--color-primario);
+  color: white;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.items__subtotal {
+  font-size: 0.88rem;
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+.items__lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.items__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--color-superficie-alt);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.items__row:hover {
+  background: #efefef;
+  border-color: #cfcfcf;
+}
+
+.items__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.items__nombre {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--color-texto);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.items__detalle {
+  font-size: 0.78rem;
+  color: var(--color-texto-suave);
+}
+
+.items__total {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-texto);
+  flex-shrink: 0;
+}
+
+.items__borrar {
+  background: transparent;
+  border: none;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.items__borrar:hover {
+  background: rgba(220, 53, 69, 0.1);
+  color: var(--color-peligro);
+}
+
+.items__vacio {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--color-superficie-alt);
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio-chico);
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Bloque "Aplicar descuento" — pill sutil y alineado */
+.descuento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: var(--color-superficie-alt);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.descuento__check {
+  font-weight: 500;
+  color: var(--color-texto);
+}
+
+.descuento__input {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.descuento__input:focus-within {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.12);
+}
+
+.descuento__valor {
+  width: 60px;
+  border: none;
+  background: transparent;
+  padding: 0 4px 0 12px;
+  font: inherit;
+  font-weight: 600;
+  text-align: right;
+  outline: none;
+  color: var(--color-texto);
+}
+
+.descuento__valor::placeholder {
+  color: var(--color-texto-suave);
+  opacity: 0.5;
+  font-weight: 400;
+}
+
+.descuento__sufijo {
+  padding: 0 12px 0 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-texto-suave);
+  user-select: none;
+}
+
+/* Textarea sutil para notas */
+.textarea-notas {
+  width: 100%;
+  min-height: 110px;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background: var(--color-superficie-alt);
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  resize: vertical;
+  outline: none;
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.textarea-notas::placeholder {
+  color: var(--color-texto-suave);
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.textarea-notas:hover {
+  background: #efefef;
+}
+
+.textarea-notas:focus {
+  background: var(--color-superficie);
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.12);
+}
+
+.textarea-notas__hint {
+  margin: 8px 2px 0;
+  font-size: 0.78rem;
+  color: var(--color-texto-suave);
+  font-style: italic;
+}
