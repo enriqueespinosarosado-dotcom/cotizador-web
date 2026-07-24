@@ -13,9 +13,16 @@ export class PdfService {
     const clon = this.clonarParaCaptura(elementoOriginal);
     document.body.appendChild(clon);
     try {
+      await this.esperarImagenes(clon);
+
+    // 2. Pequeña pausa opcional para asegurar que el DOM se haya repintado
+    await new Promise(resolve => setTimeout(resolve, 100));
+
       const canvas = await html2canvas(clon, {
         scale: 3,
         useCORS: true,
+        allowTaint: true,     // Permite imágenes locales en el canvas
+  imageTimeout: 15000,
         logging: false,
         width: ANCHO_CAPTURA_PX,
         windowWidth: VENTANA_PX
@@ -29,7 +36,23 @@ export class PdfService {
       document.body.removeChild(clon);
     }
   }
+private async esperarImagenes(elemento: HTMLElement): Promise<void> {
+  const imagenes = Array.from(elemento.querySelectorAll('img'));
+  
+  const promesas = imagenes.map(img => {
+    // Si la imagen ya está completa, asegurar que se haya decodificado
+    if (img.complete) {
+      return img.decode().catch(() => {});
+    }
+    // Si aún se está cargando, esperar evento load/error
+    return new Promise<void>((resolve) => {
+      img.onload = () => resolve();
+      img.onerror = () => resolve();
+    });
+  });
 
+  await Promise.all(promesas);
+}
   private clonarParaCaptura(elemento: HTMLElement): HTMLElement {
     const clon = elemento.cloneNode(true) as HTMLElement;
     Object.assign(clon.style, {

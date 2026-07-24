@@ -4,7 +4,7 @@
     <header class="formato__cabecera">
       <div class="formato__empresa">
         <div class="formato__logo">
-          <img src="assets/escarlogo.png" alt="ESCAR Soluciones">
+          <img src="/assets/escarlogo.png" alt="ESCAR Soluciones">
         </div>
         <div class="formato__datos-empresa">
           <strong>{{ empresa.nombre }}</strong><br>
@@ -27,7 +27,7 @@
         </div>
         <div class="formato__marcas">
           <div *ngFor="let marca of marcas" class="formato__marca">
-            <img [src]="'assets/' + marca + '.png'" [alt]="marca">
+            <img [src]="'/assets/' + marca + '.png'" [alt]="marca">
           </div>
         </div>
       </div>

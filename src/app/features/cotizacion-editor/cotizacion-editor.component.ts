@@ -51,6 +51,8 @@ export class CotizacionEditorComponent implements OnInit, OnDestroy {
   readonly cotizacion = signal<Cotizacion>(this.iniciar());
   readonly mostrarPreview = signal(false);
 
+
+  
   @Input() set id(valor: string | undefined) {
     if (valor) {
       const existente = this.cotizacionService.obtenerPorId(valor);
