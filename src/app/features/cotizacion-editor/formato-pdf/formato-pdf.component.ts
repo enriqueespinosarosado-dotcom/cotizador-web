@@ -56,5 +56,18 @@ export class FormatoPdfComponent {
 
   obtenerElementoFormato(): HTMLElement {
     return this.formato.nativeElement;
+
+    
   }
+
+autoAjustarAltitud(event: Event): void {
+    const textarea = event.target as HTMLTextAreaElement;
+    if (textarea) {
+      // Resetea la altura para calcular elscrollHeight correcto al borrar texto
+      textarea.style.height = 'auto';
+      // Ajusta la altura al contenido real
+      textarea.style.height = `${textarea.scrollHeight}px`;
+    }
+  }
+
 }

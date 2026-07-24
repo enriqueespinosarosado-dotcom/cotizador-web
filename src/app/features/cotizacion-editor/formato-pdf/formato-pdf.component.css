@@ -154,9 +154,78 @@
   color: inherit;
   padding: 2px 4px;
   box-sizing: border-box;
+  height: 30px;
+  line-height: 1.5;
+  display: block;
+  overflow: visible;
+  outline: none;
 }
 .formato-input--center { text-align: center; }
 .formato-input--right { text-align: right; padding-right: 6px; }
+@media print {
+  .formato-input {
+    border: none !important;
+    background: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Estilos para que el textarea se adapte como si fuera texto plano */
+.formato-textarea {
+  resize: none;            /* Oculta la esquina de redimensionar */
+  overflow: hidden;        /* Evita la barra de scroll */
+  min-height: 30px;        /* Mantiene la altura base que ya corregiste */
+  height: auto;
+  line-height: 1.4;
+  white-space: pre-wrap;    /* Respeta los saltos de línea (Enter) */
+  word-break: break-word;
+  display: block;
+}
+
+/* Por defecto en pantalla */
+.texto-impresion {
+  display: none;
+  white-space: pre-wrap; /* Mantiene los saltos de línea (Enters) */
+  word-break: break-word;
+  line-height: 1.4;
+  font-size: 11px;
+}
+
+.formato-textarea {
+  resize: none;
+  overflow: hidden;
+  min-height: 30px;
+  height: auto;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  display: block;
+}
+
+/* Cuando se activa el modo de generación de PDF */
+.generando-pdf .solo-edicion {
+  display: none !important;
+}
+
+.generando-pdf .texto-impresion {
+  display: block !important;
+}
+
+.solo-pdf {
+  display: none;
+}
+
+/* Cuando se imprime o cuando html2canvas procesa la vista */
+@media print {
+  .no-pdf {
+    display: none !important;
+  }
+  .solo-pdf {
+    display: inline-block !important;
+    word-break: break-word;
+  }
+}
 
 .btn-borrar-item {
   position: absolute;

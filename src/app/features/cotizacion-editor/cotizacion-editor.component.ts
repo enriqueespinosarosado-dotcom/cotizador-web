@@ -128,21 +128,30 @@ export class CotizacionEditorComponent implements OnInit, OnDestroy {
   }
 
   async generarPdf(): Promise<void> {
-    const elemento = this.formatoComp?.obtenerElementoFormato();
-    if (!elemento) return;
-    if (!this.cotizacion().items.length) {
-      this.toast.error('Agrega al menos un producto antes de descargar.');
-      return;
-    }
-    this.toast.info('Generando PDF...');
-    try {
-      await this.pdfService.generar(elemento, this.cotizacion());
-      this.toast.success('📄 PDF descargado');
-    } catch (error) {
-      console.error('Error al generar PDF:', error);
-      this.toast.error('No se pudo generar el PDF.');
-    }
+  const elemento = this.formatoComp?.obtenerElementoFormato();
+  if (!elemento) return;
+  if (!this.cotizacion().items.length) {
+    this.toast.error('Agrega al menos un producto antes de descargar.');
+    return;
   }
+
+  this.toast.info('Generando PDF...');
+
+  try {
+    // 1. Activar clase para sustituir el textarea por el div formateado
+    elemento.classList.add('generando-pdf');
+
+    // 2. Generar el PDF
+    await this.pdfService.generar(elemento, this.cotizacion());
+    this.toast.success('📄 PDF descargado');
+  } catch (error) {
+    console.error('Error al generar PDF:', error);
+    this.toast.error('No se pudo generar el PDF.');
+  } finally {
+    // 3. Restaurar la vista editable (se ejecuta siempre)
+    elemento.classList.remove('generando-pdf');
+  }
+}
 
   nuevaCotizacion(): void {
     this.cotizacion.set(this.iniciar());

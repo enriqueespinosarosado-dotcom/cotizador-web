@@ -10,7 +10,7 @@
           <strong>{{ empresa.nombre }}</strong><br>
           RFC: {{ empresa.rfc }}<br>
           {{ empresa.direccion }}<br>
-          Tel: {{ empresa.telefono }} | {{ empresa.email }}
+          Tel: {{ empresa.telefono }}  {{ empresa.email }}
         </div>
       </div>
 
@@ -57,15 +57,37 @@
       </thead>
       <tbody>
         <tr *ngFor="let item of cotizacion.items; let i = index">
-          <td>
-            <input type="text" class="formato-input" placeholder="Descripción" [(ngModel)]="item.producto" (input)="cotizacionChange.emit()">
-          </td>
+  <td>
+    <!-- Este bloque se usará para el PDF (mantiene los saltos de línea exactamente como se escribieron) -->
+    <div class="texto-impresion">{{ item.producto }}</div>
+
+    <!-- Este es el textarea para cuando editas en pantalla -->
+    <textarea 
+      rows="1"
+      class="formato-input formato-textarea solo-edicion" 
+      placeholder="Descripción" 
+      [(ngModel)]="item.producto" 
+      (input)="autoAjustarAltitud($event); cotizacionChange.emit()">
+    </textarea>
+  </td>
           <td class="col-cant">
-            <input appSoloEnteros class="formato-input formato-input--center" placeholder="Cant." [(ngModel)]="item.cantidad" (ngModelChange)="recalcularItem(i)">
-          </td>
+            <span class="solo-pdf">{{ item.cantidad }}</span>
+    <input 
+      appSoloEnteros 
+      class="formato-input formato-input--center no-pdf" 
+      placeholder="Cant." 
+      [(ngModel)]="item.cantidad" 
+      (ngModelChange)="recalcularItem(i)">
+  </td>
           <td class="col-num">
-            <input appMoneda class="formato-input formato-input--right" placeholder="Unitario" [(ngModel)]="item.precioUnitario" (ngModelChange)="recalcularItem(i)">
-          </td>
+           <span class="solo-pdf">{{ item.precioUnitario | currency }}</span>
+    <input 
+      appMoneda 
+      class="formato-input formato-input--right no-pdf" 
+      placeholder="Unitario" 
+      [(ngModel)]="item.precioUnitario" 
+      (ngModelChange)="recalcularItem(i)">
+  </td>
           <td class="col-num formato__total-celda">
             <span>{{ item.total | currency }}</span>
             <button
